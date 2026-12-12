@@ -1,6 +1,8 @@
 # Answer Variants for DeepSeek Harness
 
-[中文](README.md) · [Download rc.8](https://github.com/ByeByeC/dsh-answer-variants/releases/tag/v0.1.0-rc.8) · [Report an issue](https://github.com/ByeByeC/dsh-answer-variants/issues)
+[![Check plugin](https://github.com/ByeByeC/dsh-answer-variants/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/ByeByeC/dsh-answer-variants/actions/workflows/checks.yml)
+
+[中文](README.md) · [Download rc.9](https://github.com/ByeByeC/dsh-answer-variants/releases/tag/v0.1.0-rc.9) · [Report an issue](https://github.com/ByeByeC/dsh-answer-variants/issues)
 
 **Revise answer** creates a new text version without running tools again. **Answer versions** lets you switch back and continue either conversation. **Rerun turn** executes the original task again after confirmation and can repeat tool calls.
 
@@ -8,16 +10,16 @@
 
 ## Install the preview
 
-For DSH `0.2.2-rc.5` or `0.2.1-rc.5`, open Plugins → Add plugin, enter the following spec, review the source and restart DSH. The repository includes the compiled host.
+For DSH `0.2.2-rc.5` or `0.2.1-rc.5`, open Plugins → Add plugin, enter the following spec, review the source and restart DSH.
 
 ```text
-github:ByeByeC/dsh-answer-variants#v0.1.0-rc.8
+github:ByeByeC/dsh-answer-variants#v0.1.0-rc.9
 ```
 
-Alternatively, [download the archive](https://github.com/ByeByeC/dsh-answer-variants/releases/download/v0.1.0-rc.8/byebyec-dsh-answer-variants-0.1.0-rc.8.tgz) and run this command in its directory. Replace `desktop` with `web` for the Web profile.
+Alternatively, [download the archive](https://github.com/ByeByeC/dsh-answer-variants/releases/download/v0.1.0-rc.9/byebyec-dsh-answer-variants-0.1.0-rc.9.tgz). Open the desktop app once to initialize its profile, quit it completely, then run this command in the download directory and restart the app. Replace `desktop` with `web` for the Web profile.
 
 ```sh
-dsh plugin --profile desktop add ./byebyec-dsh-answer-variants-0.1.0-rc.8.tgz
+dsh plugin --profile desktop add ./byebyec-dsh-answer-variants-0.1.0-rc.9.tgz
 ```
 
 If you have the local development package installed, back up your data and disable the old package before enabling this one. Both use the same data directory.

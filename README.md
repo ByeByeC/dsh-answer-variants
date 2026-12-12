@@ -1,6 +1,8 @@
 # DeepSeek Harness 回答增强
 
-[English](README.en.md) · [下载公开测试版](https://github.com/ByeByeC/dsh-answer-variants/releases/tag/v0.1.0-rc.8) · [反馈问题](https://github.com/ByeByeC/dsh-answer-variants/issues)
+[![Check plugin](https://github.com/ByeByeC/dsh-answer-variants/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/ByeByeC/dsh-answer-variants/actions/workflows/checks.yml)
+
+[English](README.en.md) · [下载公开测试版](https://github.com/ByeByeC/dsh-answer-variants/releases/tag/v0.1.0-rc.9) · [反馈问题](https://github.com/ByeByeC/dsh-answer-variants/issues)
 
 给 DeepSeek Harness 用户的回答版本插件。想缩短一段话，点「修改回复」选个风格就会生成新版，原回答仍可切回。需要重新执行任务时，点「重新回答」并确认，工具可能再次运行。
 
@@ -10,18 +12,18 @@
 
 ## 安装
 
-公开测试版 `0.1.0-rc.8`，适配 DSH `0.2.2-rc.5` 和 `0.2.1-rc.5`。已在 macOS Apple Silicon 的 Web 界面验证。其他系统和桌面原生窗口仍需更多反馈。
+公开测试版 `0.1.0-rc.9`，适配 DSH `0.2.2-rc.5` 和 `0.2.1-rc.5`。已在 macOS Apple Silicon 的 Web 界面验证。其他系统和桌面原生窗口仍需更多反馈。
 
-在 DSH 的「插件 → 添加插件」中输入下面的地址，核对来源后安装并重启。仓库已包含编译产物。
+在 DSH 的「插件 → 添加插件」中输入下面的地址，核对来源后安装并重启。
 
 ```text
-github:ByeByeC/dsh-answer-variants#v0.1.0-rc.8
+github:ByeByeC/dsh-answer-variants#v0.1.0-rc.9
 ```
 
-也可以下载 [Release 安装包](https://github.com/ByeByeC/dsh-answer-variants/releases/download/v0.1.0-rc.8/byebyec-dsh-answer-variants-0.1.0-rc.8.tgz)，在下载目录执行以下命令。使用 Web 版时将 `desktop` 换成 `web`。
+也可以下载 [Release 安装包](https://github.com/ByeByeC/dsh-answer-variants/releases/download/v0.1.0-rc.9/byebyec-dsh-answer-variants-0.1.0-rc.9.tgz)。请先打开一次桌面应用，完成初始化后完全退出，再在下载目录执行以下命令并重启应用。使用 Web 版时将 `desktop` 换成 `web`。
 
 ```sh
-dsh plugin --profile desktop add ./byebyec-dsh-answer-variants-0.1.0-rc.8.tgz
+dsh plugin --profile desktop add ./byebyec-dsh-answer-variants-0.1.0-rc.9.tgz
 ```
 
 已有本地开发版 `@local/answer-variants` 的用户，请先备份插件数据并停用旧版，避免两套插件同时写同一份记录。

@@ -1,13 +1,19 @@
 name: Check plugin
-on: [push, pull_request]
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
 permissions:
   contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
@@ -16,4 +22,4 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: git diff --exit-code -- lib && test -z "$(git ls-files --others --exclude-standard lib)"
-      - run: npm pack --dry-run
+      - run: npm pack --dry-run --ignore-scripts

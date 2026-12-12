@@ -1,7 +1,6 @@
 {
   "name": "@byebyec/dsh-answer-variants",
-  "version": "0.1.0-rc.8",
-  "private": true,
+  "version": "0.1.0-rc.9",
   "description": "Revise a DeepSeek Harness answer without rerunning tools, switch versions and continue either conversation.",
   "type": "module",
   "engines": {
@@ -58,5 +57,13 @@
     "deepseek-harness",
     "answer-variants",
     "chat"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "homepage": "https://github.com/ByeByeC/dsh-answer-variants#readme",
+  "bugs": {
+    "url": "https://github.com/ByeByeC/dsh-answer-variants/issues"
+  }
 }
