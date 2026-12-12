@@ -1,0 +1,50 @@
+name: Publish to npm
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'ByeByeC/dsh-answer-variants' && github.ref_type == 'tag'
+    uses: ./.github/workflows/checks.yml
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Select npm channel and verify the release
+        run: |
+          set -euo pipefail
+          test "$(node -p "require('./package.json').name")" = '@byebyec/dsh-answer-variants'
+          version="$(node -p "require('./package.json').version")"
+          test "$GITHUB_REF_NAME" = "v$version"
+          if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$ ]]; then
+            channel=next
+          elif [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            channel=latest
+          else
+            echo "Unsupported release tag" >&2
+            exit 1
+          fi
+          echo "CHANNEL=$channel" >> "$GITHUB_ENV"
+      - name: Publish the checked-in build with npm trusted publishing
+        run: npm publish --ignore-scripts --access public --tag "$CHANNEL"
