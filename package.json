@@ -1,0 +1,62 @@
+{
+  "name": "@byebyec/dsh-answer-variants",
+  "version": "0.1.0-rc.8",
+  "private": true,
+  "description": "Revise a DeepSeek Harness answer without rerunning tools, switch versions and continue either conversation.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.6",
+    "dsh": "0.2.2-rc.5 || 0.2.1-rc.5"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/unit/*.test.ts tests/client/*.test.ts tests/host/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "^5.9.3"
+  },
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "NOTICE.md",
+    "CHANGELOG.md",
+    "docs",
+    "assets"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-chat"
+      ]
+    }
+  },
+  "license": "MIT",
+  "author": "ByeByeC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ByeByeC/dsh-answer-variants.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "answer-variants",
+    "chat"
+  ]
+}

@@ -1,0 +1,8 @@
+# answer-variants bundle patch: mount the host half.
+# The row id is what a profile patch targets to disable it:
+#
+#   - id: answer-variants
+#     disabled: true
+- insert:
+    - id: answer-variants
+      name: '@byebyec/dsh-answer-variants'

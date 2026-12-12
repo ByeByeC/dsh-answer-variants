@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "description": "Task 01 fixed data: common prefix H, question Q1, variants A/B, guidance G, follow-up Q2, tool trace",
+  "H": "项目使用 Go，项目代号为 BASE_GO_71。请确认收到。",
+  "Q1": "给订单解析函数起名。",
+  "Q2": "继续为订单校验函数起名。",
+  "A": {
+    "marker": "ANSWER_A_17",
+    "text": "ANSWER_A_17：建议命名为 ParseOrder。"
+  },
+  "B": {
+    "marker": "ANSWER_B_29",
+    "text": "ANSWER_B_29：JSON 格式，建议命名为 ParseOrderJSON。"
+  },
+  "G": {
+    "marker": "GUIDE_ONLY_B_43",
+    "text": "GUIDE_ONLY_B_43：本次请用 JSON 格式给出函数名。"
+  },
+  "H_ANSWER": {
+    "marker": "H_OK_11",
+    "text": "H_OK_11：已记录项目使用 Go，代号 BASE_GO_71。"
+  },
+  "toolTrace": {
+    "question": "两步工具：请先查询当前目录。",
+    "step1": {
+      "tool": "working_directory",
+      "arguments": {
+        "cd": "."
+      }
+    },
+    "step2": {
+      "marker": "TOOL_OK_31",
+      "text": "TOOL_OK_31：已读取目录，调用完成。"
+    }
+  },
+  "expectedRequests": [
+    {
+      "stage": "base-H",
+      "include": [
+        "H"
+      ],
+      "exclude": [
+        "Q1",
+        "G",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "stage": "retry-A（无指导）",
+      "include": [
+        "H",
+        "Q1"
+      ],
+      "exclude": [
+        "G",
+        "A",
+        "B"
+      ],
+      "note": "A 自己的回答不会出现在它自己的生成请求里"
+    },
+    {
+      "stage": "retry-B（本次指导）",
+      "include": [
+        "H",
+        "Q1",
+        "G"
+      ],
+      "exclude": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "stage": "B 的工具步骤 2",
+      "include": [
+        "H",
+        "Q1",
+        "G",
+        "tool-result"
+      ],
+      "exclude": [
+        "A"
+      ]
+    },
+    {
+      "stage": "选中 A 后 Q2",
+      "include": [
+        "H",
+        "Q1",
+        "A",
+        "Q2"
+      ],
+      "exclude": [
+        "G",
+        "B"
+      ]
+    },
+    {
+      "stage": "选中 B 后 Q2（指导已清理）",
+      "include": [
+        "H",
+        "Q1",
+        "B",
+        "Q2"
+      ],
+      "exclude": [
+        "G",
+        "A"
+      ]
+    },
+    {
+      "stage": "标题生成",
+      "include": [
+        "Q1"
+      ],
+      "exclude": [
+        "G"
+      ],
+      "note": "标题请求只包含人工消息"
+    }
+  ]
+}
