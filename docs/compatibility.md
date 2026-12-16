@@ -1,3 +1,23 @@
+# Compatibility and data
+
+[简体中文](#兼容性和数据)
+
+Tested with DSH 0.2.2-rc.5 and 0.2.1-rc.5 in isolated Web profiles on macOS 26.4 (Apple Silicon), using a mock model. The package declares support for these two DSH versions only.
+
+- **Revise answer** sends a text-only request with no tools once the new page opens. The original stays available if the page fails to open within 15 seconds. Generation has a two-minute limit and accepts up to 120,000 characters across the question, answer and instructions.
+- **Rerun turn** replays the question with the agent settings. Older hosts may include temporary instructions in a compacted summary. Keep secrets out of instructions.
+- Each branch uses its own DSH session. Wait for generation to finish before switching. Interrupted drafts are discarded. Retry manually after a restart. Check facts, code and links before sharing. Version titles may include your instructions.
+
+## Storage and upgrades
+
+The plugin stores branch relationships, input snapshots, status and instructions under `~/.dsh/answer-variants/` or `ANSWER_VARIANTS_DATA_DIR`. Styles live in `settings/answer-styles.json`. DSH stores session history separately. Quit DSH and back up both locations before upgrading. Use one process per data directory.
+
+Update or remove the plugin in the same profile and restart DSH. Removing the plugin preserves saved data. Disable the local development build before enabling this package.
+
+## Reporting issues
+
+Include the OS, DSH version, Web or desktop profile, steps, expected result and actual result. Use fictional prompts and redact tokens, private paths and conversation data.
+
 # 兼容性和数据
 
 ## 测试范围

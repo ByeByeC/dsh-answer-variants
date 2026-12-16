@@ -1,7 +1,7 @@
 {
   "name": "@byebyec/dsh-answer-variants",
-  "version": "0.1.0-rc.10",
-  "description": "Revise a DeepSeek Harness answer without rerunning tools, switch versions and continue either conversation.",
+  "version": "0.1.0-rc.11",
+  "description": "Answer Variants for DeepSeek Harness — Revise replies without rerunning tools and continue from any version. 回答增强 · 改写回复，切换版本，分别续聊。",
   "type": "module",
   "engines": {
     "node": ">=22.6",
@@ -28,6 +28,7 @@
     "cordis.patch.yml",
     "README.md",
     "README.en.md",
+    "README.zh-CN.md",
     "LICENSE",
     "NOTICE.md",
     "CHANGELOG.md",
