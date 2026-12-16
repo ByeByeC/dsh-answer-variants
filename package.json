@@ -1,11 +1,11 @@
 {
   "name": "@byebyec/dsh-answer-variants",
-  "version": "0.1.0-rc.11",
+  "version": "0.1.0-rc.12",
   "description": "Answer Variants for DeepSeek Harness — Revise replies without rerunning tools and continue from any version. 回答增强 · 改写回复，切换版本，分别续聊。",
   "type": "module",
   "engines": {
     "node": ">=22.6",
-    "dsh": "0.2.2-rc.5 || 0.2.1-rc.5"
+    "dsh": "0.3.0-rc.2 || 0.2.2-rc.5 || 0.2.1-rc.5"
   },
   "scripts": {
     "test": "node --experimental-strip-types --test tests/unit/*.test.ts tests/client/*.test.ts tests/host/*.test.mjs",

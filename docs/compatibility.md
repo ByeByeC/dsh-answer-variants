@@ -2,7 +2,7 @@
 
 [简体中文](#兼容性和数据)
 
-Tested with DSH 0.2.2-rc.5 and 0.2.1-rc.5 in isolated Web profiles on macOS 26.4 (Apple Silicon), using a mock model. The package declares support for these two DSH versions only.
+Tested with DSH 0.3.0-rc.2, 0.2.2-rc.5 and 0.2.1-rc.5 in isolated Web profiles on macOS 26.4 (Apple Silicon), using a mock model. The package declares support for these three DSH versions only.
 
 - **Revise answer** sends a text-only request with no tools once the new page opens. The original stays available if the page fails to open within 15 seconds. Generation has a two-minute limit and accepts up to 120,000 characters across the question, answer and instructions.
 - **Rerun turn** replays the question with the agent settings. Older hosts may include temporary instructions in a compacted summary. Keep secrets out of instructions.
@@ -22,7 +22,7 @@ Include the OS, DSH version, Web or desktop profile, steps, expected result and 
 
 ## 测试范围
 
-公开测试版只声明 DSH 0.2.2-rc.5 和 0.2.1-rc.5。验证环境为 macOS 26.4 arm64，独立 Web profile，模拟模型。宿主服务、页面和版本文件使用真实实现。没有对 Windows、Linux 或真实供应商逐个验收。
+公开测试版只声明 DSH 0.3.0-rc.2、0.2.2-rc.5 和 0.2.1-rc.5。验证环境为 macOS 26.4 arm64，独立 Web profile，模拟模型。宿主服务、页面和版本文件使用真实实现。没有对 Windows、Linux 或真实供应商逐个验收。
 
 - 修改回复使用独立的文本生成请求，工具列表为空。页面挂载后才发起生成。若 15 秒未确认页面打开，保留原回复。生成上限两分钟，问题、回答和要求合计最多 120000 字符。
 - 重新回答会重放原问题并继承 Agent 设置。优先使用宿主的请求级指导接口，旧宿主回退到临时系统提示，压缩发生时可能保留指导。实验目录中的测试实现不替换用户的宿主。

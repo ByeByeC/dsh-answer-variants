@@ -1,5 +1,11 @@
 # Answer Variants · 回答增强
 
+## 0.1.0-rc.12 · Public preview · 公开测试版
+
+Added DSH 0.3.0-rc.2 to the supported versions after verifying installation, revisions, reruns and follow-ups in DSH Web.
+
+新增对 DSH 0.3.0-rc.2 的支持，已在 Web 版验证安装、改写、重新回答和续聊。
+
 ## 0.1.0-rc.11 · Public preview · 公开测试版
 
 The English guide now opens by default, with English screenshots and demos. The full Chinese guide retains its original examples. Plugin behavior is identical to rc.10.

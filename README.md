@@ -2,7 +2,7 @@
 
 [![npm next](https://img.shields.io/npm/v/@byebyec/dsh-answer-variants/next)](https://www.npmjs.com/package/@byebyec/dsh-answer-variants?activeTab=versions) [![npm downloads](https://img.shields.io/npm/dm/@byebyec/dsh-answer-variants)](https://www.npmjs.com/package/@byebyec/dsh-answer-variants) [![Check plugin](https://github.com/ByeByeC/dsh-answer-variants/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/ByeByeC/dsh-answer-variants/actions/workflows/checks.yml)
 
-[简体中文](https://github.com/ByeByeC/dsh-answer-variants/blob/main/README.zh-CN.md) · [Download rc.11](https://github.com/ByeByeC/dsh-answer-variants/releases/tag/v0.1.0-rc.11) · [Report an issue](https://github.com/ByeByeC/dsh-answer-variants/issues)
+[简体中文](https://github.com/ByeByeC/dsh-answer-variants/blob/main/README.zh-CN.md) · [Download rc.12](https://github.com/ByeByeC/dsh-answer-variants/releases/tag/v0.1.0-rc.12) · [Report an issue](https://github.com/ByeByeC/dsh-answer-variants/issues)
 
 Turn a long email into a two-line chat message and keep both drafts. In DeepSeek Harness, choose **Revise answer → Brief**. The new text streams into a separate version without rerunning tools. Switch back to either draft to pick up its conversation.
 
@@ -12,18 +12,18 @@ Turn a long email into a two-line chat message and keep both drafts. In DeepSeek
 
 ## Install the preview
 
-For DSH `0.2.2-rc.5` or `0.2.1-rc.5`, open Plugins → Add plugin, enter the following spec, review the source and restart DSH.
+Supports DSH `0.3.0-rc.2`, `0.2.2-rc.5` and `0.2.1-rc.5`. Open Plugins → Add plugin, enter the following spec, review the source and restart DSH.
 
 ```text
 @byebyec/dsh-answer-variants@next
 ```
 
-To pin the preview, use `@byebyec/dsh-answer-variants@0.1.0-rc.11`. To install from GitHub, use `github:ByeByeC/dsh-answer-variants#v0.1.0-rc.11`.
+To pin the preview, use `@byebyec/dsh-answer-variants@0.1.0-rc.12`. To install from GitHub, use `github:ByeByeC/dsh-answer-variants#v0.1.0-rc.12`.
 
-Alternatively, [download the archive](https://github.com/ByeByeC/dsh-answer-variants/releases/download/v0.1.0-rc.11/byebyec-dsh-answer-variants-0.1.0-rc.11.tgz). Open the desktop app once to initialize its profile, quit it completely, then run this command in the download directory and restart the app. Replace `desktop` with `web` for the Web profile.
+Alternatively, [download the archive](https://github.com/ByeByeC/dsh-answer-variants/releases/download/v0.1.0-rc.12/byebyec-dsh-answer-variants-0.1.0-rc.12.tgz). Open the desktop app once to initialize its profile, quit it completely, then run this command in the download directory and restart the app. Replace `desktop` with `web` for the Web profile.
 
 ```sh
-dsh plugin --profile desktop add ./byebyec-dsh-answer-variants-0.1.0-rc.11.tgz
+dsh plugin --profile desktop add ./byebyec-dsh-answer-variants-0.1.0-rc.12.tgz
 ```
 
 If you have the local development package installed, back up your data and disable the old package before enabling this one. Both use the same data directory.
