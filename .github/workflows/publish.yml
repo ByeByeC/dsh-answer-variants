@@ -37,9 +37,7 @@ jobs:
           test "$(node -p "require('./package.json').name")" = '@byebyec/dsh-answer-variants'
           version="$(node -p "require('./package.json').version")"
           test "$GITHUB_REF_NAME" = "v$version"
-          if [[ "$version" == "0.1.0-rc.11" ]]; then
-            channel=latest
-          elif [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$ ]]; then
+          if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$ ]]; then
             channel=next
           elif [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             channel=latest
@@ -50,6 +48,3 @@ jobs:
           echo "CHANNEL=$channel" >> "$GITHUB_ENV"
       - name: Publish the checked-in build with npm trusted publishing
         run: npm publish --ignore-scripts --access public --tag "$CHANNEL"
-      - name: Point the preview channel at the bilingual release
-        if: github.ref_name == 'v0.1.0-rc.11'
-        run: npm exec --yes --package=npm@11.21.0 -- npm dist-tag add @byebyec/dsh-answer-variants@0.1.0-rc.11 next
